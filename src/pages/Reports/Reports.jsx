@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   FaMoneyBillWave,
   FaPercentage,
@@ -26,7 +26,7 @@ function Reports() {
   const [endDate, setEndDate] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const fetchReport = async (start = startDate, end = endDate) => {
+  const fetchReport = useCallback(async (start = "", end = "") => {
     try {
       setLoading(true);
       const params = {};
@@ -40,11 +40,11 @@ function Reports() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchReport();
-  }, []);
+  }, [fetchReport]);
 
   const handleFilter = (e) => {
     e.preventDefault();
