@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
 
@@ -12,94 +12,96 @@ import Payments from "../pages/Payments/Payments";
 import Reports from "../pages/Reports/Reports";
 import Login from "../pages/Login/Login";
 
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  return <MainLayout>{children}</MainLayout>;
+}
+
 function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* Login Page (Without Sidebar & Navbar) */}
         <Route path="/login" element={<Login />} />
 
-        {/* Dashboard */}
+        {/* Protected Admin Routes */}
         <Route
           path="/"
           element={
-            <MainLayout>
+            <ProtectedRoute>
               <Dashboard />
-            </MainLayout>
+            </ProtectedRoute>
           }
         />
 
-        {/* Vendors */}
         <Route
           path="/vendors"
           element={
-            <MainLayout>
+            <ProtectedRoute>
               <Vendors />
-            </MainLayout>
+            </ProtectedRoute>
           }
         />
 
-        {/* Services */}
         <Route
           path="/services"
           element={
-            <MainLayout>
+            <ProtectedRoute>
               <Services />
-            </MainLayout>
+            </ProtectedRoute>
           }
         />
 
-        {/* Orders */}
         <Route
           path="/orders"
           element={
-            <MainLayout>
+            <ProtectedRoute>
               <Orders />
-            </MainLayout>
+            </ProtectedRoute>
           }
         />
 
-        {/* Categories */}
         <Route
           path="/categories"
           element={
-            <MainLayout>
+            <ProtectedRoute>
               <Categories />
-            </MainLayout>
+            </ProtectedRoute>
           }
         />
 
-        {/* Cities */}
         <Route
           path="/cities"
           element={
-            <MainLayout>
+            <ProtectedRoute>
               <Cities />
-            </MainLayout>
+            </ProtectedRoute>
           }
         />
 
-        {/* Payments */}
         <Route
           path="/payments"
           element={
-            <MainLayout>
+            <ProtectedRoute>
               <Payments />
-            </MainLayout>
+            </ProtectedRoute>
           }
         />
 
-        {/* Reports */}
         <Route
           path="/reports"
           element={
-            <MainLayout>
+            <ProtectedRoute>
               <Reports />
-            </MainLayout>
+            </ProtectedRoute>
           }
         />
 
+        {/* Fallback for unknown routes */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

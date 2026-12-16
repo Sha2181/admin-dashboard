@@ -6,8 +6,8 @@ import {
   LineElement,
   Tooltip,
   Legend,
+  Filler,
 } from "chart.js";
-
 import { Line } from "react-chartjs-2";
 
 ChartJS.register(
@@ -16,17 +16,27 @@ ChartJS.register(
   PointElement,
   LineElement,
   Tooltip,
-  Legend
+  Legend,
+  Filler
 );
 
-function ChartCard() {
-  const data = {
-    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+function ChartCard({ monthlyRevenue = [] }) {
+  const labels =
+    monthlyRevenue.length > 0
+      ? monthlyRevenue.map((item) => item.month)
+      : ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
 
+  const values =
+    monthlyRevenue.length > 0
+      ? monthlyRevenue.map((item) => item.revenue)
+      : [0, 0, 0, 0, 0, 0];
+
+  const data = {
+    labels,
     datasets: [
       {
-        label: "Revenue",
-        data: [12000, 18000, 15000, 25000, 32000, 42000],
+        label: "Revenue (₹)",
+        data: values,
         borderColor: "#2563eb",
         backgroundColor: "rgba(37,99,235,.2)",
         tension: 0.4,
@@ -38,20 +48,14 @@ function ChartCard() {
   const options = {
     responsive: true,
     plugins: {
-      legend: {
-        display: true,
-      },
+      legend: { display: true },
     },
   };
 
   return (
     <div className="chart-card">
       <h4>Revenue Overview</h4>
-
-      <Line
-        data={data}
-        options={options}
-      />
+      <Line data={data} options={options} />
     </div>
   );
 }

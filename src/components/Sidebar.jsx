@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   FaTachometerAlt,
   FaUsers,
@@ -8,9 +8,12 @@ import {
   FaCity,
   FaMoneyBillWave,
   FaChartBar,
+  FaSignOutAlt,
 } from "react-icons/fa";
 
 function Sidebar() {
+  const navigate = useNavigate();
+
   const menuItems = [
     { name: "Dashboard", path: "/", icon: <FaTachometerAlt /> },
     { name: "Vendors", path: "/vendors", icon: <FaUsers /> },
@@ -21,6 +24,12 @@ function Sidebar() {
     { name: "Payments", path: "/payments", icon: <FaMoneyBillWave /> },
     { name: "Reports", path: "/reports", icon: <FaChartBar /> },
   ];
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
 
   return (
     <aside className="sidebar">
@@ -34,6 +43,7 @@ function Sidebar() {
           <NavLink
             key={item.path}
             to={item.path}
+            end={item.path === "/"}
             className={({ isActive }) =>
               isActive ? "menu-item active" : "menu-item"
             }
@@ -42,6 +52,23 @@ function Sidebar() {
             <span>{item.name}</span>
           </NavLink>
         ))}
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="menu-item"
+          style={{
+            width: "100%",
+            background: "transparent",
+            border: "none",
+            cursor: "pointer",
+            marginTop: "12px",
+            textAlign: "left",
+          }}
+        >
+          <FaSignOutAlt />
+          <span>Logout</span>
+        </button>
       </nav>
     </aside>
   );
