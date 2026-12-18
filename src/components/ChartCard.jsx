@@ -37,8 +37,12 @@ function ChartCard({ monthlyRevenue = [] }) {
       {
         label: "Revenue (₹)",
         data: values,
-        borderColor: "#2563eb",
-        backgroundColor: "rgba(37,99,235,.2)",
+        borderColor: "#10b981",
+        backgroundColor: "rgba(16, 185, 129, 0.18)",
+        pointBackgroundColor: "#059669",
+        pointBorderColor: "#ffffff",
+        pointBorderWidth: 2,
+        pointRadius: 4,
         tension: 0.4,
         fill: true,
       },
@@ -48,7 +52,23 @@ function ChartCard({ monthlyRevenue = [] }) {
   const options = {
     responsive: true,
     plugins: {
-      legend: { display: true },
+      legend: {
+        display: true,
+        labels: {
+          color: "#0f3d2a",
+          font: { weight: "600" },
+        },
+      },
+    },
+    scales: {
+      x: {
+        grid: { color: "rgba(16, 185, 129, 0.08)" },
+        ticks: { color: "#4b6b5c" },
+      },
+      y: {
+        grid: { color: "rgba(16, 185, 129, 0.1)" },
+        ticks: { color: "#4b6b5c" },
+      },
     },
   };
 
