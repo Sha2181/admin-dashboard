@@ -1,0 +1,63 @@
+/* ===== Tablet (<= 1100px) ===== */
+@media (max-width: 1100px) {
+  .quick-actions,
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box input {
+    width: 150px;
+  }
+}
+
+/* ===== Mobile (<= 768px) ===== */
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-radius: 20px;
+    padding: 16px;
+  }
+
+  .sidebar nav {
+    margin-top: 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .menu-item {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .navbar {
+    height: auto;
+    flex-wrap: wrap;
+    border-radius: 20px;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .quick-actions,
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}
