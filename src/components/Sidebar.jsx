@@ -17,6 +17,7 @@ function Sidebar() {
   const menuItems = [
     { name: "Dashboard", path: "/", icon: <FaTachometerAlt /> },
     { name: "Vendors", path: "/vendors", icon: <FaUsers /> },
+    { name: "Customers", path: "/customers", icon: <FaUsers /> },
     { name: "Services", path: "/services", icon: <FaConciergeBell /> },
     { name: "Orders", path: "/orders", icon: <FaClipboardList /> },
     { name: "Categories", path: "/categories", icon: <FaTags /> },
