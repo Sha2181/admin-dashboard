@@ -9,6 +9,7 @@ import Orders from "../pages/Orders/Orders";
 import Categories from "../pages/Categories/Categories";
 import Cities from "../pages/Cities/Cities";
 import Payments from "../pages/Payments/Payments";
+import Customers from "../pages/Customers";
 import Reports from "../pages/Reports/Reports";
 import Login from "../pages/Login/Login";
 
@@ -45,6 +46,14 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
+        <Route
+  path="/customers"
+  element={
+    <ProtectedRoute>
+      <Customers />
+    </ProtectedRoute>
+  }
+/>
 
         <Route
           path="/services"
